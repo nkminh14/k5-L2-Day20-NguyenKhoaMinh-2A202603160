@@ -1,6 +1,6 @@
 # Guideline v0 · Quy tắc Gán nhãn Video Road/SVM (1 trang)
 
-- **Nhóm:** Nguyễn Khoa Minh (`Guideline owner` Round 1) · Vũ Thị Nhung · Cao Thị Thúy Hiền
+- **Nhóm 02:** Nguyễn Khoa Minh (`Guideline owner` Round 1) · Vũ Thị Nhung · Cao Thị Thúy Hiền
 - **Dữ liệu áp dụng:** 10 clip × 20 frame (`c01`–`c10`, rộng `1280 px`, `5 fps`). Không gán xe máy, ô tô, xe buýt, người đi bộ, người đi xe đạp; khi các đối tượng này che phần tử đường thì bật cờ **`Occluded`** trên CVAT.
 
 ## 1. Năm lớp nhãn chính được chọn (theo Road v2.0) & Lý do

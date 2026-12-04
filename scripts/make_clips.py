@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument("--sources", default="sources.csv", help="Path to sources.csv")
     parser.add_argument("--raw-dir", default="raw", help="Directory containing raw videos")
     parser.add_argument("--frames-dir", default="frames", help="Output directory for extracted frames")
-    parser.add_argument("--team", default="nhom", help="Team prefix for frame filenames")
+    parser.add_argument("--team", default="nhom02", help="Team prefix for frame filenames")
     parser.add_argument("--contact-sheet", default="contact_sheet.jpg", help="Output overview contact sheet")
     args = parser.parse_args()
 

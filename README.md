@@ -1,4 +1,4 @@
-# Lab Day 20 · Xưởng nhãn video Road/SVM
+# Lab Day 20 · Xưởng nhãn video Road/SVM — Nhóm 02
 
 Dự án thực hành quy trình quản trị và kiểm soát chất lượng gán nhãn phần tử đường trên video giao thông Việt Nam (10 clip × 20 frame = 200 frame): chuẩn hoá quy cách kỹ thuật, thiết kế Guideline `v0 → v1`, thực nghiệm đánh giá Pre-label, phân tích Edge Case / Form thay đổi (`CR`), xây dựng bộ công cụ đo đồng thuận (IAA) & kiểm định Phiếu QC 2 mở rộng (`Release` / `Hold` / `Rework`).
 
@@ -19,7 +19,7 @@ Dự án thực hành quy trình quản trị và kiểm soát chất lượng g
    - [`cvat/labels.json`](cvat/labels.json), [`cvat/tasks.csv`](cvat/tasks.csv) & [`cvat/README.md`](cvat/README.md): Schema 5 lớp nhãn Road v2.0 nhập trực tiếp vào CVAT và bảng phân công 12 task.
 2. **Bộ Hướng dẫn Gán nhãn (`v0 → v1`):**
    - [`guidelines/guideline_v0.md`](guidelines/guideline_v0.md) & [`guidelines/guideline_v0.pdf`](guidelines/guideline_v0.pdf): Bản hướng dẫn 1 trang ban đầu.
-   - [`guidelines/guideline_v1.md`](guidelines/guideline_v1.md), [`guidelines/guideline_v1.pdf`](guidelines/guideline_v1.pdf) & [`guidelines/changelog.md`](guidelines/changelog.md): Bản chuẩn hoá sau 3 Form `CR-nhom-01..03` kèm nhật ký thay đổi.
+   - [`guidelines/guideline_v1.md`](guidelines/guideline_v1.md), [`guidelines/guideline_v1.pdf`](guidelines/guideline_v1.pdf) & [`guidelines/changelog.md`](guidelines/changelog.md): Bản chuẩn hoá đề xuất từ 3 Form `CR-nhom02-01..03` kèm nhật ký thay đổi.
 3. **Báo cáo Thực nghiệm, Ca khó, QC & Quyết định:**
    - [`reports/prelabel_report.md`](reports/prelabel_report.md): Kết quả chạy thực tế `yolo11n.pt` + `bytetrack.yaml` (`0 tracked detections` — phân tích nguyên nhân lệch hệ nhãn COCO vs cảnh Việt Nam).
    - [`reports/edge_cases.csv`](reports/edge_cases.csv) (7 ca khó loại `B, C, D`) & [`reports/change_requests.csv`](reports/change_requests.csv) (3 Form đề xuất sửa Guideline).
