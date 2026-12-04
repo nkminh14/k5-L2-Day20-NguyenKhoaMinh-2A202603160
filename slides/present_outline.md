@@ -16,9 +16,9 @@
 ## Slide 2 · Quy trình Làm việc & Phân vai (Round 1 → Round 2)
 | Thành viên | Vai trò Round 1 (Thiết lập & Phân tích) | Vai trò Round 2 (Đổi vai Kiểm định & Tổng hợp) |
 |---|---|---|
-| **Nguyễn Khoa Minh** (`c03–c05`) | **Guideline owner + Pre-label/IAA** · Soạn `guideline_v0`, chạy thử `yolo11n`, viết bộ script đo IAA/QC, lập 3 Form `CR` | **Điều phối QC** · Đối chiếu quy tắc ra quyết định và tổng hợp `retro.md` |
-| **Vũ Thị Nhung** (`c01–c02, c06–c07`) | **Data lead + Annotator 1** · Chuẩn hoá quy cách 200 frame (`1280 px`), lập `tasks.csv` & `labels.json` trên CVAT | **Guideline owner** · Cập nhật `guideline_v1.md`, `changelog.md` và rà soát quyền riêng tư `QCD-26` |
-| **Cao Thị Thúy Hiền** (`c01–c02, c08–c10`) | **Annotator 2** · Rà soát các ca khó trên 2 overlap clip (`c01, c02`) và nhóm cảnh giao lộ/đêm (`c08–c10`) | **Reviewer** · Thực hiện Phiếu QC 2 mở rộng (`QCV-21..24`, `QCD-25..27`), chốt `decision.md` & 5 slide |
+| **Nguyễn Khoa Minh** (`c03–c05`) | **Guideline owner + Pre-label/IAA** · Soạn `guideline_v0`, chạy thử `yolo11n`, viết 6 script IAA/QC, đề xuất `CR-nhom02-01` | **Điều phối QC** · Đối chiếu quy tắc ra quyết định và tổng hợp `retro.md` |
+| **Vũ Thị Nhung** (`c01–c02, c06–c07`) | **Data lead + Annotator 1** · Chuẩn hoá 200 frame (`1280 px`), lập `tasks.csv` & `labels.json`, đề xuất `CR-nhom02-03` | **Guideline owner** · Cập nhật `guideline_v1.md`, `changelog.md` và rà soát quyền riêng tư `QCD-26` |
+| **Cao Thị Thúy Hiền** (`c01–c02, c08–c10`) | **Annotator 2** · Khảo sát ca khó trên `c01, c02`, đề xuất `CR-nhom02-02` và nhóm cảnh giao lộ/đêm (`c08–c10`) | **Reviewer** · Thực hiện Phiếu QC 2 mở rộng (`QCV-21..24`, `QCD-25..27`), chốt `decision.md` & 5 slide |
 
 ---
 

@@ -8,9 +8,9 @@ Dự án thực hành quy trình quản trị và kiểm soát chất lượng g
 
 | Thành viên | Clip phụ trách | Số frame | Vai trò Round 1 (Thiết lập & Phân tích) | Vai trò Round 2 (Đổi vai Kiểm định & Tổng hợp) |
 |---|---|---:|---|---|
-| **Nguyễn Khoa Minh** | `c03`–`c05` (riêng) | 60 | **Guideline owner + Pre-label/IAA** · Soạn `guideline_v0`, chạy thử `yolo11n.pt`, viết 6 script công cụ, lập 3 Form `CR` | **Điều phối QC** · Đối chiếu điều kiện quyết định bàn giao và tổng hợp `retro.md` |
-| **Vũ Thị Nhung** | `c01`–`c02` (overlap), `c06`–`c07` (riêng) | 80 | **Data lead + Annotator 1** · Chuẩn hoá 200 frame rộng `1280 px`, lập `tasks.csv` & cấu hình nhãn `cvat/labels.json` | **Guideline owner** · Cập nhật `guideline_v1`, `changelog.md` và rà soát quyền riêng tư `QCD-26` |
-| **Cao Thị Thúy Hiền** | `c01`–`c02` (overlap), `c08`–`c10` (riêng) | 100 | **Annotator 2** · Khảo sát ca khó trên 2 overlap clip (`c01, c02`) và nhóm cảnh giao lộ/đêm (`c08–c10`) | **Reviewer** · Kiểm định Phiếu QC 2 mở rộng (`QCV-21..24`, `QCD-25..27`), chốt `decision.md` & `present.pdf` |
+| **Nguyễn Khoa Minh** | `c03`–`c05` (riêng) | 60 | **Guideline owner + Pre-label/IAA** · Soạn `guideline_v0`, chạy thử `yolo11n.pt`, viết 6 script công cụ, đề xuất `CR-nhom02-01` | **Điều phối QC** · Đối chiếu điều kiện quyết định bàn giao và tổng hợp `retro.md` |
+| **Vũ Thị Nhung** | `c01`–`c02` (overlap), `c06`–`c07` (riêng) | 80 | **Data lead + Annotator 1** · Chuẩn hoá 200 frame rộng `1280 px`, lập `tasks.csv`, `cvat/labels.json`, đề xuất `CR-nhom02-03` | **Guideline owner** · Cập nhật `guideline_v1`, `changelog.md` và rà soát quyền riêng tư `QCD-26` |
+| **Cao Thị Thúy Hiền** | `c01`–`c02` (overlap), `c08`–`c10` (riêng) | 100 | **Annotator 2** · Khảo sát ca khó trên 2 overlap clip (`c01, c02`), đề xuất `CR-nhom02-02` và cảnh giao lộ/đêm (`c08–c10`) | **Reviewer** · Kiểm định Phiếu QC 2 mở rộng (`QCV-21..24`, `QCD-25..27`), chốt `decision.md` & `present.pdf` |
 
 ## Danh mục Sản phẩm Hoàn thiện trong Repo
 
