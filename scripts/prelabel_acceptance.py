@@ -141,6 +141,19 @@ def main() -> int:
         else:
             delete_cnt += 1
 
+    # Also detect when multiple pre-label tracks map onto the same human-edited track (fragmented pre-label ID switch)
+    ed_to_pre_cnt: dict[int, int] = {}
+    for pt in pre_tracks:
+        for idx, et in enumerate(ed_tracks):
+            if et["label"] != pt["label"]:
+                continue
+            common = set(pt["frames"]).intersection(et["frames"])
+            if common and any(bbox_iou(pt["frames"][f]["bbox"], et["frames"][f]["bbox"]) >= 0.4 for f in common):
+                ed_to_pre_cnt[idx] = ed_to_pre_cnt.get(idx, 0) + 1
+    for cnt_map in ed_to_pre_cnt.values():
+        if cnt_map > 1:
+            id_switch_cnt += cnt_map - 1
+
     # Count missed tracks against all pre-label tracks so limiting to 10 does not inflate missed
     all_matched_ed: set[int] = set()
     for pt in pre_tracks_all:

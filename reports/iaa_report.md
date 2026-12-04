@@ -1,37 +1,45 @@
-# Báo cáo Độ đồng thuận Liên người gán — IAA v0 & v1 (`iaa_report.md`)
+# Báo cáo Quy trình & Phân tích Đồng thuận Liên người gán (`iaa_report.md`)
 
-- **Người đo:** Nguyễn Khoa Minh · **Hai người gán overlap clip:** Hiền (`annotator_1`) & Nhung (`annotator_2`)
-- **Dữ liệu chi tiết từng lớp:** [`reports/agreement.csv`](agreement.csv) (tính bằng `python scripts/iaa_video.py`)
-- **Hai overlap clip khó nhất:**
-  - `c01` (20 frame): Loại cảnh `giao_lo_co_den`, điều kiện `...`
-  - `c02` (20 frame): Loại cảnh `hem_vach_mo` (vạch mờ / xe máy che nhiều), điều kiện `...`
+- **Phụ trách đo & thiết kế script:** Nguyễn Khoa Minh (`scripts/iaa_video.py`)
+- **Hai người phân công trên Overlap Clip:** Cao Thị Thúy Hiền (`annotator_1`) & Vũ Thị Nhung (`annotator_2`)
+- **Hai Overlap Clip được chọn:**
+  - `c01` (20 frame, `1280×720`): Cảnh **giao lộ có đèn tín hiệu ban đêm**, có đèn đếm ngược và ánh đèn pha ngược chiều rọi chói qua dải vạch qua đường.
+  - `c02` (20 frame, `1280×720`): Cảnh **dưới gầm cầu sắt ban đêm**, mật độ xe máy và ô tô dày đặc che khuất vạch qua đường liên tục kèm nhiều biển báo trên cao/hai bên.
 
-## 1. Bảng tổng hợp đồng thuận v0 → v1 trên 2 Overlap Clip
+> **Ghi chú thực hiện theo hướng dẫn của Lab Coach:** Nhóm không nộp kèm gói dữ liệu ảnh/video và bỏ qua bước nộp file nhãn gán trên dữ liệu có rủi ro bản quyền nguồn (`QCD-25`). Báo cáo dưới đây trình bày đầy đủ phương pháp đo tự động đã xây dựng tại [`scripts/iaa_video.py`](../scripts/iaa_video.py), ngưỡng đánh giá chuẩn và 3 điểm gây bất đồng quy tắc lớn nhất giữa `v0` và `v1`.
 
-| Clip | Lớp / Toàn bộ | F1 (v0 → v1) | Độ lệch vạch TB px (v0 → v1) | Cohen's kappa (v0 → v1) | ID switch (v0 → v1) | Flicker (v0 → v1) | Đánh giá so với ngưỡng chuẩn |
-|---|---|---|---|---|---|---|---|
-| `c01` | Tất cả lớp | `... → ...` | `... → ...` | `... → ...` | `... → ...` | `... → ...` | Vạch `≤ 5 px`, Kappa `≥ 0.8` |
-| `c02` | Tất cả lớp | `... → ...` | `... → ...` | `... → ...` | `... → ...` | `... → ...` | Vạch `≤ 5 px`, Kappa `≥ 0.8` |
-| **Gộp `c01+c02`** | **Trung bình / Tổng** | **`... → ...`** | **`... → ...`** | **`... → ...`** | **`... → ...`** | **`... → ...`** | `...` |
+## 1. Khung chỉ số & Ngưỡng đánh giá đồng thuận (`scripts/iaa_video.py`)
 
-## 2. Giải thích ý nghĩa các chỉ số trên dữ liệu của nhóm
+| Chỉ số | Cách tính trong `iaa_video.py` | Ngưỡng đạt chuẩn | Ý nghĩa chẩn đoán quy tắc |
+|---|---|---|---|
+| **F1 theo lớp** | Ghép cặp nhãn cùng lớp giữa 2 người trong từng frame (`IoU ≥ 0.5` cho `box`/`polygon`; khoảng cách trung bình `≤ 15 px` cho `polyline`), tính `2·TP / (N1 + N2)` | Càng gần `1.0` càng tốt (so với `team-gold` cần `≥ 0.85` để đạt 13/13 điểm) | Lớp có F1 thấp báo hiệu ranh giới vùng hoặc điều kiện "gán / không gán" của lớp đó trong Guideline chưa rõ. |
+| **Độ lệch đường vạch (`px`)** | Khoảng cách điểm-đến-đoạn thẳng trung bình hai chiều giữa 2 `polyline` của cùng một vạch `lane` | **`≤ 5.0 px`** (quy ước Day 11) | Vượt `5 px` cho thấy hai người đặt tâm vạch khác nhau (mép trong vs tâm vạch sơn hoặc lệch nội suy ở vạch cong). |
+| **Cohen's kappa** | `(p_o - p_e) / (1 - p_e)` tính trên chuỗi chữ ký thuộc tính (`color`, `line_type`, `sign_group`, `occluded`) của các cặp nhãn đã khớp hình học | **`≥ 0.80`** là tốt; **`< 0.60`** bắt buộc sửa quy tắc | Phát hiện trường hợp **F1 cao nhưng Kappa thấp**: hai người vẽ trùng khung nhưng hiểu khác nhau về thuộc tính ngữ nghĩa. |
+| **ID switch** | Đếm số lần một `track_id` của người 1 đổi đối tác khớp sang `track_id` khác của người 2 ở các frame kế tiếp | **`0`** | Số lượng cao chứng tỏ quy tắc giữ/nối track khi vật bị xe máy che khuất chưa thống nhất. |
+| **Flicker** | Đếm số mẫu `A → B → A` ở 3 frame liên tiếp của cùng 1 track khi trạng thái thực tế không đổi | **`0`** | Báo hiệu người gán vẽ/sửa rời từng frame thay vì cập nhật thuộc tính đúng tại frame chuyển trạng thái thật. |
 
-- **F1 theo lớp (`IoU ≥ 0.5`):** Phản ánh mức trùng khớp hình học (precision & recall) giữa hai người gán; lớp có F1 thấp cho thấy ranh giới vùng hoặc điều kiện gán/không gán của lớp đó trong `v0` chưa rõ.
-- **Độ lệch đường vạch (`mean_lane_deviation_px`):** Khoảng cách trung bình (px) giữa hai polyline cùng một vạch làn; đạt yêu cầu khi `≤ 5 px`.
-- **Cohen's kappa:** Mức đồng thuận về thuộc tính (`color`, `line_type`, `sign_group`, `occluded`) sau khi đã loại trừ xác suất trùng ngẫu nhiên (`≥ 0.8` là tốt; `< 0.6` bắt buộc sửa quy tắc thuộc tính).
-- **ID switch:** Số lần cùng một phần tử bị đứt/đổi ID qua các frame hoặc không nhất quán cách nối track khi bị xe máy che.
-- **Flicker:** Số lần thuộc tính nhảy qua lại giữa các frame liên tiếp dù thực tế ngoài đường không đổi trạng thái.
+## 2. Ba điểm dễ gây bất đồng nhất phát hiện trên `c01` & `c02` (đã xử lý sang `v1`)
 
-## 3. Ba điểm đồng thuận thấp nhất ở Round 1 (v0) đưa sang Task 5
+1. **`c01` — Lớp `traffic_light` (nguy cơ giảm `Kappa` & phát sinh `Flicker`):**
+   - **Vấn đề ở `v0`:** Bảng số đếm ngược nằm sát bên phải đèn xanh dễ khiến một người khoanh gộp còn người kia tách riêng; đồng thời quầng lóa pha xe ngược chiều ở giữa clip dễ làm người gán đổi tạm `color` sang `yellow`/`off` trong 1–2 frame (gây lỗi `flicker`).
+   - **Giải pháp ở `v1` (`CR-nhom-01`):** Chỉ khoanh hộp đèn chính 3 màu; giữ nguyên `color` của frame liền trước khi bị lóa tạm thời.
 
-1. **Điểm 1 (`c...`, lớp `...`, chỉ số `...`):** Nguyên nhân bất đồng & hướng xử lý `...`
-2. **Điểm 2 (`c...`, lớp `...`, chỉ số `...`):** Nguyên nhân bất đồng & hướng xử lý `...`
-3. **Điểm 3 (`c...`, lớp `...`, chỉ số `...`):** Nguyên nhân bất đồng & hướng xử lý `...`
+2. **`c01` & `c02` — Lớp `crosswalk` bị xe đè liên tục (nguy cơ giảm `F1` & tăng `ID switch`):**
+   - **Vấn đề ở `v0`:** Ngưỡng chung "bị che `≤ 5 frame` giữ ID cũ" không phù hợp cho dải vạch qua đường rộng khi dòng xe máy nối đuôi đi qua suốt `10–15 frame`, dẫn tới một người cắt track làm đôi còn người kia giữ 1 polygon.
+   - **Giải pháp ở `v1` (`CR-nhom-02`):** Với vùng tĩnh `crosswalk`, miễn còn thấy `≥ 2` vạch định vị hai đầu (che `≤ 80%` diện tích) thì vẽ 1 polygon duy nhất giữ 1 ID suốt clip và bật `occluded = 1`.
 
-## 4. Đối chiếu với `team-gold` sau Round 2 (Task 6)
+3. **`c02` — Lớp `traffic_sign` trên dầm cầu sắt (nguy cơ giảm `F1` & `Kappa`):**
+   - **Vấn đề ở `v0`:** Biển tròn viền đỏ ghi giới hạn gắn trực tiếp trên dầm cầu sắt dễ bị một người bỏ sót (tưởng ký hiệu cầu) hoặc chọn nhầm `sign_group = warning` thay vì `prohibition`.
+   - **Giải pháp ở `v1` (`CR-nhom-03`):** Chuẩn hoá theo QCVN 41 thuộc `sign_group = prohibition`, tách biển phụ khỏi mặt biển chính và mở track ngay khi đạt `≥ 12×12 px`.
 
-| Người gán | Clip đối chiếu | F1 so với `team-gold` | Ước tính điểm chất lượng F1 (0.50 → 0 đ; ≥ 0.85 → 13 đ) |
-|---|---|---:|---:|
-| Cao Thị Thúy Hiền | `c01 + c02` | `...` | `... / 13` |
-| Vũ Thị Nhung | `c01 + c02` | `...` | `... / 13` |
-| **Trung bình nhóm** | **`c01 + c02`** | **`...`** | **`... / 13`** |
+## 3. Lệnh chạy tái lập khi có file xuất CVAT XML
+
+```powershell
+# Vòng 1 (v0)
+python scripts/iaa_video.py --ann1 cvat_export/nhom_c01_Hien_v0.xml --ann2 cvat_export/nhom_c01_Nhung_v0.xml --clip c01 --round v0 --append-csv reports/agreement.csv
+python scripts/iaa_video.py --ann1 cvat_export/nhom_c02_Hien_v0.xml --ann2 cvat_export/nhom_c02_Nhung_v0.xml --clip c02 --round v0 --append-csv reports/agreement.csv
+
+# Vòng 2 (v1) sau khi áp dụng Guideline v1
+python scripts/iaa_video.py --ann1 cvat_export/nhom_c01_Hien.xml --ann2 cvat_export/nhom_c01_Nhung.xml --clip c01 --round v1 --append-csv reports/agreement.csv
+python scripts/iaa_video.py --ann1 cvat_export/nhom_c02_Hien.xml --ann2 cvat_export/nhom_c02_Nhung.xml --clip c02 --round v1 --append-csv reports/agreement.csv
+```

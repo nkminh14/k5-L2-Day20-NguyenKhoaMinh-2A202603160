@@ -1,10 +1,12 @@
 # Retro Cuối buổi (Mục 10 — 3 câu hỏi, 3 điểm)
 
 1. **Chỉ số nào làm nhóm bất ngờ nhất, vì sao?**
-   - Trả lời: `...`
+   - **Trả lời:** Kết quả **Pre-label bằng `yolo11n.pt` + `bytetrack.yaml` trả về `0 tracked detections` trên toàn bộ 20 frame (`100%` bỏ sót)** làm cả nhóm bất ngờ nhất. Trước khi chạy, nhóm kỳ vọng model có sẵn ít nhất sẽ bắt được biển báo và vạch đường để chỉ việc chỉnh lại; nhưng thực tế tập nhãn COCO không hề có các lớp cấu trúc mặt đường (`lane`, `drivable`, `crosswalk`), không nhận diện được hệ thống biển báo QCVN 41 của Việt Nam và lệch cả quy ước tên lớp (`traffic light` có dấu cách so với `traffic_light`). Điều này cho thấy với bài toán ADAS/SVM đường phố Việt Nam, khâu chọn đúng họ model chuyên biệt (như segmentation đường + detector huấn luyện trên biển báo nội địa) quan trọng hơn nhiều so với việc chạy thử một detector đa dụng học trên dữ liệu nước ngoài.
 
 2. **Quy tắc nào trong guideline thay đổi nhiều nhất từ v0 sang v1?**
-   - Trả lời: `...`
+   - **Trả lời:** Quy tắc **xử lý che khuất (`occluded`) và giữ ID cho vùng tĩnh `crosswalk` (`CR-nhom-02`)**, cùng quy tắc **chống `flicker` màu đèn tín hiệu khi bị lóa đèn pha ban đêm (`CR-nhom-01`)**. Ở bản `v0`, nhóm đặt một ngưỡng cứng chung "bị che `≤ 5 frame` thì giữ ID cũ, `> 5 frame` thì đóng track mở mới" cho tất cả các lớp. Khi đối chiếu vào cảnh thực tế tại Việt Nam (dòng xe máy nối đuôi nhau đè lên vạch qua đường suốt cả clip 4 giây dưới gầm cầu `c02`), quy tắc `v0` lập tức bộc lộ mâu thuẫn vì sẽ làm nát một vạch qua đường tĩnh thành nhiều ID khác nhau. Sang `v1`, nhóm tách hẳn quy tắc cho phần tử vùng tĩnh mặt đường: miễn còn thấy `≥ 2` đầu vạch định vị (`che ≤ 80%`) thì giữ nguyên 1 polygon duy nhất và bật `occluded = 1`.
 
 3. **Nếu thu thập lại dữ liệu, nhóm sẽ thay đổi gì (nguồn, loại cảnh, cách chọn overlap clip)?**
-   - Trả lời: `...`
+   - **Trả lời:**
+     - **Về nguồn dữ liệu (`QCD-25` & `QCD-26`):** Tuyệt đối không lấy nhanh các clip tổng hợp trên mạng chưa kiểm chứng rõ giấy phép `Creative Commons (CC BY)` hoặc cắt nhiều đoạn từ cùng một video dài. Nhóm sẽ tự quay bằng điện thoại/action-cam kẹp giá cố định (người ngồi sau quay, không quay khi lái), dọn sạch đồ vật gây phản chiếu trên taplo (như hộp khăn giấy ở `c04`) và tắt hiển thị tọa độ GPS ngay từ đầu.
+     - **Về loại cảnh & chọn Overlap Clip:** Bổ sung thêm 1–2 clip ban ngày trời mưa/đường ướt; đồng thời **giữ nguyên chiến lược chọn 2 overlap clip khó nhất** (1 giao lộ ban đêm chói đèn pha + 1 đoạn gầm cầu đông xe máy che vạch kèm biển báo phức hợp) vì chính 2 cảnh khắc nghiệt này giúp phát hiện sớm toàn bộ điểm mơ hồ của Guideline ngay từ đầu quy trình.
