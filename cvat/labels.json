@@ -2,6 +2,7 @@
   {
     "name": "lane",
     "color": "#33ddff",
+    "type": "polyline",
     "attributes": [
       {
         "name": "line_type",
@@ -22,11 +23,13 @@
   {
     "name": "drivable",
     "color": "#22cc66",
+    "type": "polygon",
     "attributes": []
   },
   {
     "name": "traffic_light",
     "color": "#ffcc00",
+    "type": "rectangle",
     "attributes": [
       {
         "name": "color",
@@ -40,6 +43,7 @@
   {
     "name": "traffic_sign",
     "color": "#ff4444",
+    "type": "rectangle",
     "attributes": [
       {
         "name": "sign_group",
@@ -53,6 +57,7 @@
   {
     "name": "crosswalk",
     "color": "#aa66ff",
+    "type": "polygon",
     "attributes": []
   }
 ]
