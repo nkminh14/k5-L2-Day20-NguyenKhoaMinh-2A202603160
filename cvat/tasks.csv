@@ -1,0 +1,13 @@
+task_name,clip_id,annotator,planned_frames,overlap
+c01_Minh,c01,Minh,20,yes
+c02_Minh,c02,Minh,20,yes
+c03_Minh,c03,Minh,20,no
+c04_Minh,c04,Minh,20,no
+c05_Minh,c05,Minh,20,no
+c01_Nhung,c01,Nhung,20,yes
+c02_Nhung,c02,Nhung,20,yes
+c06_Nhung,c06,Nhung,20,no
+c07_Nhung,c07,Nhung,20,no
+c08_Hien,c08,Hien,20,no
+c09_Hien,c09,Hien,20,no
+c10_Hien,c10,Hien,20,no
