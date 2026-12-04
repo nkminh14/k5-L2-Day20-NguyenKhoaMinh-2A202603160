@@ -5,8 +5,10 @@ __pycache__/
 raw/
 frames/
 exports/
+cvat_export/
 annotations/
 sources.csv
+Lab_Day_20.html
 *.mp4
 *.mov
 *.avi
