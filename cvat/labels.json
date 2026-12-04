@@ -1,0 +1,58 @@
+[
+  {
+    "name": "lane",
+    "color": "#33ddff",
+    "attributes": [
+      {
+        "name": "line_type",
+        "input_type": "select",
+        "mutable": false,
+        "values": ["solid", "dashed", "double"],
+        "default_value": "dashed"
+      },
+      {
+        "name": "color",
+        "input_type": "select",
+        "mutable": false,
+        "values": ["white", "yellow"],
+        "default_value": "white"
+      }
+    ]
+  },
+  {
+    "name": "drivable",
+    "color": "#22cc66",
+    "attributes": []
+  },
+  {
+    "name": "traffic_light",
+    "color": "#ffcc00",
+    "attributes": [
+      {
+        "name": "color",
+        "input_type": "select",
+        "mutable": true,
+        "values": ["green", "red", "yellow", "off"],
+        "default_value": "green"
+      }
+    ]
+  },
+  {
+    "name": "traffic_sign",
+    "color": "#ff4444",
+    "attributes": [
+      {
+        "name": "sign_group",
+        "input_type": "select",
+        "mutable": false,
+        "values": ["prohibition", "warning", "mandatory", "indication"],
+        "default_value": "indication"
+      }
+    ]
+  },
+  {
+    "name": "crosswalk",
+    "color": "#aa66ff",
+    "attributes": []
+  }
+]

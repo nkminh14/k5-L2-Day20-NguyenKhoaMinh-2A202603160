@@ -1,7 +1,9 @@
 # Cấu hình Task & Xuất dữ liệu CVAT (`cvat_export/`)
 
-## Quy ước đặt tên (theo mục 6 & mục 7 của bài Lab)
+## Quy ước đặt tên & Cấu hình nhãn (theo mục 6 & mục 7 của bài Lab)
 
+- **File nhãn CVAT (dán vào tab `Raw` khi tạo Project):** [`labels.json`](labels.json)
+- **Bảng danh sách 12 task cần tạo:** [`tasks.csv`](tasks.csv)
 - Thay tiền tố `nhom` bằng mã nhóm chính thức trên lớp (ví dụ `team01`).
 - **Ảnh đầu vào mỗi clip:** `frames/c01/nhom_c01_001.jpg` … `nhom_c01_020.jpg` (bắt buộc đánh số `%03d` để CVAT xếp đúng thứ tự thời gian).
 - **Task cho overlap clip (`c01`, `c02`):** Tạo task riêng cho từng người gán nhãn (`nhom_c01_Minh`, `nhom_c01_Nhung` và tương tự cho `c02`). Hai người gán độc lập ở Round 1, không trao đổi trước Task 5.

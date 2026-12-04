@@ -3,7 +3,6 @@
 __pycache__/
 .venv/
 raw/
-frames/
 exports/
 cvat_export/
 annotations/
@@ -15,6 +14,3 @@ Lab_Day_20.html
 *.mkv
 *.xml
 *.zip
-*.jpg
-*.jpeg
-*.png
