@@ -1,4 +1,4 @@
-# Khuôn nội dung 5 Slide Thuyết trình (`present_outline.md`)
+# Khuôn nội dung 5 Slide Thuyết trình — Nhóm 02 (`present_outline.md`)
 
 > **Tuân thủ `QCD-25` & `QCD-26` (theo hướng dẫn Lab Coach):** Slide chỉ trình bày số liệu quy trình, bảng đối chiếu quy tắc và quyết định QC trung thực; **không đính kèm hình ảnh trích xuất từ các video chưa xác minh bản quyền / chứa thông tin cá nhân (biển số, mặt người, tọa độ GPS)**.
 
@@ -34,13 +34,13 @@
 ---
 
 ## Slide 4 · Hai Edge Case Tiêu biểu & Cập nhật Guideline `v0 → v1`
-- **Edge Case 1 — `CR-nhom-01` (`c01 f00–f19`, Đèn giao lộ chói sáng ban đêm):**
+- **Edge Case 1 — `CR-nhom02-01` (`c01 f00–f19`, Đèn giao lộ chói sáng ban đêm — Trạng thái: `Pending`):**
   - *Quy tắc cũ (`v0`):* Chỉ ghi đổi `color` tại frame đổi thật, chưa đề cập bảng đếm ngược và lóa pha.
   - *Quy tắc mới (`v1`):* Chỉ khoanh hộp đèn chính 3 màu (tách bảng đếm ngược); khi chói tạm thời 1–2 frame giữ nguyên `color` frame trước → chặn triệt để `flicker` (`QCV-22`).
-- **Edge Case 2 — `CR-nhom-02` (`c02 f00–f16`, Đoàn xe máy che kín vạch qua đường):**
+- **Edge Case 2 — `CR-nhom02-02` (`c02 f00–f16`, Đoàn xe máy che kín vạch qua đường — Trạng thái: `Pending`):**
   - *Quy tắc cũ (`v0`):* Áp chung ngưỡng che khuất `≤ 5 frame` cho mọi đối tượng.
   - *Quy tắc mới (`v1`):* Tách riêng vùng tĩnh `crosswalk`: còn thấy `≥ 2` đầu vạch định vị (che `≤ 80%`) thì giữ **1 polygon duy nhất + `occluded = 1`** → triệt tiêu `ID switch` (`QCV-21`).
-- *(Cùng `CR-nhom-03` chuẩn hoá biển tròn viền đỏ trên dầm cầu vào `prohibition` theo QCVN 41 và ghi nhận 3 vùng loại trừ loại `D`).*
+- *(Cùng `CR-nhom02-03` chuẩn hoá biển tròn viền đỏ trên dầm cầu vào `prohibition` theo QCVN 41 và ghi nhận 3 vùng loại trừ loại `D`).*
 
 ---
 
