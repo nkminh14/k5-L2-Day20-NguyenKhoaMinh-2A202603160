@@ -1,6 +1,6 @@
 # Guideline v0 · Quy tắc Gán nhãn Video Road/SVM (1 trang)
 
-- **Nhóm:** Nguyễn Khoa Minh · Vũ Thị Nhung · Cao Thị Thúy Hiền (`Guideline owner` Round 1)
+- **Nhóm:** Nguyễn Khoa Minh (`Guideline owner` Round 1) · Vũ Thị Nhung · Cao Thị Thúy Hiền
 - **Dữ liệu áp dụng:** 10 clip × 20 frame (`c01`–`c10`, rộng `1280 px`, `5 fps`). Không gán xe máy, ô tô, xe buýt, người đi bộ, người đi xe đạp; khi các đối tượng này che phần tử đường thì bật cờ **`Occluded`** trên CVAT.
 
 ## 1. Năm lớp nhãn chính được chọn (theo Road v2.0) & Lý do
@@ -31,7 +31,7 @@
 
 ## 4. Gán thử 3 Frame & Các ca còn chưa rõ (đưa vào `edge_cases.csv`)
 
-- **Phân công gán thử 3 frame:** Minh (`c01` frame `010`), Nhung (`c02` frame `010`), Hiền (`c04` frame `010`).
+- **Phân công gán thử 3 frame:** Hiền (`c01` frame `010`), Nhung (`c02` frame `010`), Minh (`c04` frame `010`).
 - **Các ca còn phân vân cần theo dõi ở Round 1:**
   1. **`c01` (giao lộ đêm):** Cụm đèn đếm ngược số giây nằm sát đèn xanh bên phải gộp chung vào 1 box `traffic_light` hay không gán đèn đếm ngược?
   2. **`c02` (gầm cầu sắt):** Dải `crosswalk` bị xe máy/ô tô che khuất phần lớn bề ngang — khoanh 1 polygon ước lượng toàn dải kèm `Occluded` hay chỉ vẽ phần vạch lộ ra?

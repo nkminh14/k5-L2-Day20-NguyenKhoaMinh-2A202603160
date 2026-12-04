@@ -1,6 +1,6 @@
 # Báo cáo Độ đồng thuận Liên người gán — IAA v0 & v1 (`iaa_report.md`)
 
-- **Người đo:** Nguyễn Khoa Minh · **Hai người gán overlap clip:** Minh (`annotator_1`) & Nhung (`annotator_2`)
+- **Người đo:** Nguyễn Khoa Minh · **Hai người gán overlap clip:** Hiền (`annotator_1`) & Nhung (`annotator_2`)
 - **Dữ liệu chi tiết từng lớp:** [`reports/agreement.csv`](agreement.csv) (tính bằng `python scripts/iaa_video.py`)
 - **Hai overlap clip khó nhất:**
   - `c01` (20 frame): Loại cảnh `giao_lo_co_den`, điều kiện `...`
@@ -32,6 +32,6 @@
 
 | Người gán | Clip đối chiếu | F1 so với `team-gold` | Ước tính điểm chất lượng F1 (0.50 → 0 đ; ≥ 0.85 → 13 đ) |
 |---|---|---:|---:|
-| Nguyễn Khoa Minh | `c01 + c02` | `...` | `... / 13` |
+| Cao Thị Thúy Hiền | `c01 + c02` | `...` | `... / 13` |
 | Vũ Thị Nhung | `c01 + c02` | `...` | `... / 13` |
 | **Trung bình nhóm** | **`c01 + c02`** | **`...`** | **`... / 13`** |

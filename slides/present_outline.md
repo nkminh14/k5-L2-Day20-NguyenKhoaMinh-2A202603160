@@ -12,8 +12,8 @@
 ---
 
 ## Slide 2 · Quy trình & Phân vai (Round 1 → Round 2)
-- **Round 1:** Minh (Annotator 1 + Pre-label/IAA) · Nhung (Data lead + Annotator 2) · Hiền (Guideline owner + Reviewer)
-- **Round 2 (Đổi vai Task 6):** Minh (Reviewer kiểm mẫu) · Nhung (Guideline owner) · Hiền (Sửa/kiểm theo v1 & tổng hợp QC)
+- **Round 1:** Minh (Guideline owner + Reviewer + Pre-label/IAA) · Nhung (Data lead + Annotator 1) · Hiền (Annotator 2)
+- **Round 2 (Đổi vai Task 6):** Hiền (Reviewer kiểm mẫu) · Nhung (Guideline owner) · Minh (Sửa/kiểm theo v1 & tổng hợp QC)
 
 ---
 

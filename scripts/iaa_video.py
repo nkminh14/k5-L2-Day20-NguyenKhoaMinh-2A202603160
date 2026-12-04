@@ -146,7 +146,7 @@ def main() -> int:
     parser.add_argument("--ann1", required=True, help="CVAT XML of annotator 1")
     parser.add_argument("--ann2", required=True, help="CVAT XML of annotator 2")
     parser.add_argument("--clip", default="c01", help="Clip ID (e.g. c01)")
-    parser.add_argument("--annotator1-name", default="Minh", help="Name of annotator 1")
+    parser.add_argument("--annotator1-name", default="Hien", help="Name of annotator 1")
     parser.add_argument("--annotator2-name", default="Nhung", help="Name of annotator 2")
     parser.add_argument("--round", default="v0", help="Round tag (v0 or v1)")
     parser.add_argument("--append-csv", default=None, help="Optional path to reports/agreement.csv")
