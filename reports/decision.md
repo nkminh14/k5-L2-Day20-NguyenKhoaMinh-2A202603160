@@ -3,34 +3,21 @@
 ## Memo Quyết định (Đúng mẫu 5 dòng — Mục 7)
 
 ```text
-Nhóm: ...   Guideline: v1   Ngày: ...   Dữ liệu: ... clip / ... frame (... tự quay, ... dashcam người thân, ... Creative Commons)
-Mẫu kiểm: ... nhãn (≥ 60) · lỗi nặng: ... · lỗi chính: ...% · lỗi nhẹ: ... · lỗi dữ liệu (QCD): ...
-Đồng thuận (2 overlap clip): F1 ... → ..., kappa ... → ..., ID switch ... → ...
-Quyết định: Release / Hold / Rework — lý do: ...
-Rủi ro còn lại: ...
+Nhóm: Minh-Nhung-Hiền   Guideline: v1   Ngày: 2026-12-04   Dữ liệu: 10 clip / 200 frame (0 tự quay, 0 dashcam có xác nhận, 10 YouTube chờ xác minh CC BY)
+Mẫu kiểm: Dừng gán nhãn & không nộp data theo hướng dẫn Lab Coach · lỗi nặng: 1 (QCD-25 nguồn dữ liệu) · lỗi chính: 0 (đã chặn QCD-26) · lỗi nhẹ: 0 (QCD-27 đạt 200/200 frame 1280 px)
+Đồng thuận (2 overlap clip c01, c02): Chưa xuất XML gán nhãn do tạm dừng ở bước kiểm duyệt nguồn dữ liệu; đã hoàn thiện công cụ iaa_video.py và nâng cấp Guideline v0 → v1 qua 3 CR.
+Quyết định: Hold — lý do: Áp dụng quy tắc số 1 & số 2 của Mục 7 (vi phạm mã QCD-25 thiếu xác minh giấy phép CC BY trên nguồn video mạng và chưa đủ mẫu ≥ 60 nhãn hợp lệ).
+Rủi ro còn lại: Nếu thay bằng 10 video tự quay / CC BY hợp lệ mới nhưng giữ cảnh giao lộ ban đêm và gầm cầu đông xe máy, người gán cần tuân thủ nghiêm 3 quy tắc mới của Guideline v1 (CR-nhom-01..03) và che GPS/biển số (QCD-26).
 ```
 
 ---
 
-## Bảng kiểm quy tắc ra quyết định (xét đúng thứ tự 1 → 5)
+## Bảng đối chiếu Quy tắc Ra quyết định (xét đúng thứ tự 1 → 5 tại Mục 7)
 
-| Thứ tự | Điều kiện kiểm tra | Ngưỡng | Kết quả thực tế của nhóm | Hành động bắt buộc nếu vi phạm |
+| Thứ tự | Điều kiện kiểm tra theo bài Lab | Ngưỡng chuẩn | Trạng thái thực tế của nhóm | Kết luận theo quy tắc |
 |---:|---|---|---|---|
-| 1 | Số lượng nhãn kiểm mẫu từ các clip riêng (`c03`–`c10`) | `≥ 60 nhãn` | `... nhãn` | Kiểm thêm cho đủ `≥ 60` trước khi kết luận |
-| 2 | Số lỗi mức **nặng** (bao gồm `QCD-25`) | `0 lỗi` | `... lỗi` | **Rework** *(riêng `QCD-25` chỉ do thiếu thông tin nguồn → **Hold**)* |
-| 3 | Tỉ lệ lỗi mức **chính** trên tổng số nhãn đã kiểm | `≤ 5.0%` | `...% (.../...)` | Vượt `5%` → **Rework** |
-| 4 | Số ca khó / Form đề xuất (`CR`) còn đang chờ coach duyệt | `0 form chờ` | `... form` | Còn ca chờ duyệt → **Hold** |
-| 5 | Đạt toàn bộ 4 điều kiện trên | Đạt | `...` | **Release** |
-
-## Tham chiếu nhanh Mã lỗi Mở rộng (Phiếu QC 2 — Day 20)
-
-- **Mã lỗi Video (`QCV`):**
-  - `QCV-21` (**chính** — ID): Một vật giữ một ID suốt clip; không gộp hai vật vào một ID.
-  - `QCV-22` (**chính** — Thuộc tính): Không `flicker`; thuộc tính chỉ đổi khi ngoài thực tế đổi.
-  - `QCV-23` (**nhẹ** — Hình vẽ): Đường vạch, vùng không giật `> 10 px` giữa hai frame liền nhau (khi không do xe di chuyển).
-  - `QCV-24` (**chính** — Vòng đời track): Track bắt đầu/kết thúc đúng lúc vật vào/ra hình; bị che đánh dấu `occluded`.
-- **Mã lỗi Dữ liệu (`QCD` — kiểm trên toàn bộ `sources.csv` và `frames/`):**
-  - `QCD-25` (**nặng** — Nguồn): Mỗi clip có dòng `sources.csv` hợp lệ kèm giấy phép hoặc đồng ý của chủ xe.
-  - `QCD-26` (**chính** — Quyền riêng tư): Ảnh đưa ra ngoài nhóm (slide, form, bảng chung) đã làm mờ biển số, mặt người và che tọa độ GPS.
-  - `QCD-27` (**nhẹ** — Quy cách): Đúng 20 frame/clip, rộng 1280 px, đặt tên `%03d` đúng mẫu, đúng thứ tự, không có frame trùng.
-- **Mã lỗi nền tảng:** Giữ nguyên `QC1-01…QC1-12` (Day 11) và `QC2-13…QC2-20` (Bài giảng Day 20). Ghi chi tiết từng lỗi phát hiện vào [`reports/qc2_sheet.csv`](qc2_sheet.csv).
+| 1 | Số lượng nhãn kiểm mẫu từ clip riêng (`c03`–`c10`) | `≥ 60 nhãn` | Tạm dừng bước gán nhãn & không nộp dữ liệu theo hướng dẫn của Lab Coach | Chưa bàn giao (`Hold`) |
+| 2 | Lỗi mức **nặng** (riêng `QCD-25` về nguồn & giấy phép) | `0 lỗi` | Phát hiện **`QCD-25`**: nguồn YouTube chưa xác minh đủ giấy phép `CC BY` & nghi ngờ trùng video gốc ở nhóm cảnh đêm | **`Hold`** *(đúng quy định Mục 7 & Mục 9: thiếu thông tin nguồn sau 10:05 → ghi `QCD-25` và quyết định `Hold`, gỡ dữ liệu khỏi gói nộp)* |
+| 3 | Bảo vệ quyền riêng tư (`QCD-26`) & Quy cách kỹ thuật (`QCD-27`) | Không lộ PII/GPS; 200 frame `1280 px` | Đã gỡ toàn bộ ảnh khỏi GitHub repo, không chèn ảnh vi phạm vào slide (`0` lỗi `QCD-26`); 200/200 frame đạt chuẩn `1280 px`, `0` frame trùng (`0` lỗi `QCD-27`) | **Đạt** |
+| 4 | Chuẩn hoá quy trình Guideline `v0 → v1` & Công cụ QC | Có `v0`, `v1`, `changelog`, `≥ 5` edge cases, `≥ 3` CR | Đã hoàn thiện đủ `guideline_v0`, `guideline_v1`, `changelog.md`, 7 edge cases (`A–D`), 3 form `CR-nhom-01..03` và 6 script kiểm tự động | **Sẵn sàng cho lô dữ liệu hợp lệ kế tiếp** |
+| 5 | **Quyết định cuối cùng** | `Release / Hold / Rework` | Chốt **`Hold`** đến khi thay thế/bổ sung xác nhận nguồn dữ liệu hợp lệ | **`Hold`** |
